@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MTech Qualifying Study Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a planning-office work sheet: calm, exact, used every day
+   IDEA: an exam-prep register: today's sheet and logbook first, then the season's timetable, then one ruled sheet per topic group
+   PICTURE: the "Today" panel: live status figures, what to do next and the log form
+   COLOUR and TYPE: stone ground, black ink, brick accent, white panels; Schibsted Grotesk
+   LAYOUT: status + log side by side, phase strip, weekly timetable, topic tables with formula margins, method notes */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#fff,#221f1c);--rule:light-dark(#cfcac2,#3a3531);--mut:light-dark(#5e5850,#a8a097);--brick:light-dark(#c8371e,#e8664c);--soft:light-dark(#f4f1ec,#1d1a18);--ok:light-dark(#2f6b3a,#7cc48a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h2{font-size:30px;line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{max-width:72ch;margin:0 0 10px}.mut{color:var(--mut)}.sm{font-size:14px}
+.sheet{background:var(--panel);border:1px solid var(--rule)}
+.pad{padding:16px 18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.figs div{padding:14px 16px;border-right:1px solid var(--rule)}.figs div:last-child{border-right:0}
+.figs b{display:block;font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--mut)}
+.recs{list-style:none;margin:0;padding:0}
+.recs li{padding:10px 18px;border-top:1px solid var(--rule)}.recs li:first-child{border-top:0}
+.recs li.w{box-shadow:inset 4px 0 var(--brick)}.recs li.g{box-shadow:inset 4px 0 var(--ok)}
+.phases{display:flex;height:46px;border:1px solid var(--rule);background:var(--panel);overflow:hidden}
+.phases div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;padding:0 4px;text-align:center;line-height:1.1;border-right:1px solid var(--rule)}
+.ph-off{background:repeating-linear-gradient(45deg,var(--soft) 0 6px,var(--panel) 6px 12px);color:var(--mut)}
+.ph-l{background:var(--ink);color:var(--bg)}.ph-b{background:var(--mut);color:var(--bg)}.ph-p{background:var(--brick);color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;font-size:14px;color:var(--mut)}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--panel);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border:1px solid var(--rule);font-size:14px;font-weight:600}
+nav a:hover,nav a:focus-visible{border-color:var(--brick);color:var(--brick)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
+label.f{display:block;font-size:13px;color:var(--mut);font-weight:600}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;background:var(--panel);border:1px solid var(--rule);margin-top:3px}
+textarea{min-height:64px}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:var(--panel);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button.x{min-height:36px;padding:4px 10px;font-size:14px}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meter{height:8px;background:var(--rule);overflow:hidden}.meter i{display:block;height:100%;background:var(--brick);transition:width .4s}
+table{border-collapse:collapse;width:100%}
+th{font-size:13px;text-align:left;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.d{white-space:nowrap}
+tr.now td{background:var(--soft)}tr.now td:first-child{box-shadow:inset 4px 0 var(--brick)}
+tr.off td{color:var(--mut)}
+.wk b{font-size:18px;white-space:nowrap}.wk small{display:block;color:var(--mut);font-size:13px;white-space:nowrap}
+.tag{font-size:13px;font-weight:700;padding:1px 7px;white-space:nowrap;border:1px solid currentColor;display:inline-block}
+.H{color:var(--brick)}.M{color:var(--ink)}.L{color:var(--mut)}
+.grp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin:0 0 22px}
+.grp .hd{grid-column:1/-1;padding:14px 18px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.grp .hd .meter{flex:1 1 140px}
+.fm{padding:14px 18px;border-left:1px solid var(--rule);background:var(--soft)}
+.fm ul{margin:6px 0 10px;padding-left:18px}.fm li{margin:3px 0;font-size:15px}
+td select{min-height:40px;margin:0;padding:4px 6px;font-size:15px}
+.subj{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin:30px 0 12px;padding-top:12px;border-top:4px solid var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cols ol,.cols ul{margin:6px 0;padding-left:20px}.cols li{margin:4px 0}
+.status{font-size:14px;color:var(--mut)}
+.empty{padding:16px 18px;color:var(--mut)}
+@media(max-width:860px){.grid2,.grp{grid-template-columns:1fr}.fm{border-left:0;border-top:1px solid var(--rule)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border-right:0}.figs div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}.stack td:empty{display:none}.phases div{font-size:11px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>MTech qualifying exam: study plan and daily log</h1>
+  <p class="mut">Mathematics and the AE-L paper, AFO 11 of 2018 syllabus. Planned for 3 to 4 hours a day, in 30-minute sessions, Monday to Saturday. Exam assumed first week of August 2027. Version 2, 30 Nov 2026. We review it every two weeks.</p>
+  <div class="phases" id="phases" role="img" aria-label="Season timeline: leave until 27 Dec, learning to 19 Feb, off 20 Feb to 14 Mar, learning to 29 May, buffer to 13 Jun, papers 14 Jun to 31 Jul, exam early August"></div>
+  <div class="key"><span>Black: learning</span><span>Grey: travel buffer</span><span>Red: papers and revision</span><span>Hatched: unavailable</span></div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections"><a href="#today">Today</a><a href="#log">Log a session</a><a href="#history">Log history</a><a href="#weeks">Weekly plan</a><a href="#maths">Maths topics</a><a href="#ael">AE-L topics</a><a href="#method">How to study</a></nav>
+
+<main>
+<section class="band" id="today"><div class="wrap grid2">
+  <div class="sheet">
+    <div class="figs">
+      <div><b id="fDone">0%</b><span>syllabus sessions done</span></div>
+      <div><b id="fPace">–</b><span>vs plan (sessions)</span></div>
+      <div><b id="fAcc">–</b><span>maths accuracy, last 14 days</span></div>
+      <div><b id="fDays">–</b><span id="fDaysL">study days left to 12 Jun</span></div>
+    </div>
+    <div class="pad"><h3 id="projT">What the log says right now</h3><p class="sm mut" id="projS"></p></div>
+    <ul class="recs" id="recs"></ul>
+  </div>
+  <div class="sheet pad" id="log">
+    <h3>Log a session</h3>
+    <p class="sm mut">Make one entry per topic you worked on, so two maths topics in a day means two entries. Count 30-minute sessions; halves are fine.</p>
+    <form id="lf">
+      <div class="row">
+        <div><label class="f" for="lDate">Date</label><input type="date" id="lDate" required></div>
+        <div><label class="f" for="lType">Day type</label><select id="lType"><option value="study">Normal study day</option><option value="travel">Travelling</option><option value="leave">Exam leave (long day)</option><option value="off">Missed day</option></select></div>
+      </div>
+      <div class="row">
+        <div><label class="f" for="lTopic">Topic</label><select id="lTopic"></select></div>
+        <div><label class="f" for="lKind">Mostly</label><select id="lKind"><option value="learn">Learning (video, notes)</option><option value="drill">Solving questions</option><option value="redrill">Re-solving old questions</option><option value="paper">Full paper</option></select></div>
+      </div>
+      <div class="row">
+        <div><label class="f" for="lSes">Sessions (30 min)</label><input type="number" id="lSes" min="0" max="20" step="0.5" value="2" inputmode="decimal"></div>
+        <div><label class="f" for="lQ">Questions tried</label><input type="number" id="lQ" min="0" max="500" value="0" inputmode="numeric"></div>
+        <div><label class="f" for="lC">Got right</label><input type="number" id="lC" min="0" max="500" value="0" inputmode="numeric"></div>
+        <div><label class="f" for="lClr">Clarity now</label><select id="lClr"><option value="1">1 lost</option><option value="2">2 shaky</option><option value="3" selected>3 okay</option><option value="4">4 clear</option><option value="5">5 can teach it</option></select></div>
+      </div>
+      <div><label class="f" for="lNote">Note (what confused you, what clicked)</label><textarea id="lNote" maxlength="600"></textarea></div>
+      <div class="bar" style="margin-top:10px"><button class="pri" type="submit">Save entry</button><span class="status" id="saveMsg" role="status"></span></div>
+    </form>
+    <p class="sm mut" id="store" style="margin-top:10px"></p>
+    <details id="ghset" style="margin-top:6px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">GitHub storage settings</summary>
+      <p class="sm mut" style="margin-top:8px">Your log is kept as one JSON file in a GitHub repository. The token is stored only in this browser, on this device. It is never written into the page or the repository.</p>
+      <div class="row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+        <div><label class="f" for="gOwner">GitHub username</label><input id="gOwner" autocomplete="off" spellcheck="false"></div>
+        <div><label class="f" for="gRepo">Data repository</label><input id="gRepo" placeholder="mtech-study-data" autocomplete="off" spellcheck="false"></div>
+        <div><label class="f" for="gBranch">Branch</label><input id="gBranch" value="main" autocomplete="off" spellcheck="false"></div>
+        <div><label class="f" for="gPath">File path</label><input id="gPath" value="data/log.json" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <div style="margin-top:10px"><label class="f" for="gToken">Fine-grained token (starts with github_pat_)</label><input id="gToken" type="password" autocomplete="off" spellcheck="false" placeholder="Paste once per device"></div>
+      <div class="bar" style="margin-top:10px"><button class="pri" type="button" id="gSave">Save and connect</button><button type="button" id="gSync">Reload from GitHub</button><button type="button" id="gForget">Forget token on this device</button></div>
+      <p class="status" id="gMsg" role="status" style="margin-top:8px"></p>
+    </details>
+  </div>
+</div></section>
+
+<section class="band" id="history" style="padding-top:0"><div class="wrap">
+  <h2>Log history</h2>
+  <div class="sheet"><div class="scroll" style="max-height:420px;overflow-y:auto"><table class="stack"><thead><tr><th>Date</th><th>Topic</th><th>Mostly</th><th class="n">Sessions</th><th class="n">Right / tried</th><th class="n">Clarity</th><th>Note</th><th></th></tr></thead><tbody id="hist"></tbody></table></div></div>
+  <div class="bar" style="margin-top:10px"><button type="button" id="copySum">Copy summary for review</button><span class="status" id="copyMsg" role="status"></span></div>
+</div></section>
+
+<section class="band" id="weeks" style="padding-top:0"><div class="wrap">
+  <h2>Weekly plan</h2>
+  <p class="mut">A normal day is 7 sessions: 3 maths, 3 AE-L, and 1 for re-solving old maths questions. Sundays are off. Weeks 20 and 21 are the travel buffer. If you don't travel, use them to clear backlog and re-drill weak topics.</p>
+  <div class="sheet scroll"><table class="stack"><thead><tr><th>Week</th><th>Maths</th><th>AE-L</th><th class="n">Done</th></tr></thead><tbody id="wkT"></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap" id="topics"></div></section>
+
+<section class="band" id="method" style="padding-top:0"><div class="wrap">
+  <h2>How to study this plan</h2>
+  <div class="cols">
+    <div class="sheet pad"><h3>A normal day, 7 sessions</h3><ol>
+      <li>Re-solve the maths topic marked "due" under Today. Use old questions only, and don't look at the solutions.</li>
+      <li>Maths learning: watch one short YouTube video, then work through the book's solved examples on paper.</li>
+      <li>Maths drill: exercise questions, easy ones first.</li>
+      <li>AE-L learning: a concept video or book section. Aim for "I can explain why"; you don't need the derivations.</li>
+      <li>Maths drill: more questions. Copy every one you get wrong into your error notebook.</li>
+      <li>AE-L: 10 to 15 short questions or numericals on today's concept.</li>
+      <li>Spend this one on AE-L or maths, whichever felt weaker today. Add any new formulas to your formula cards.</li>
+    </ol><p class="sm mut">Take 5 to 10 minutes away from the desk between sessions. If a topic grips you, keep going and log the extra time.</p></div>
+    <div class="sheet pad"><h3>Maths: questions on repeat</h3><ul>
+      <li>Start from the very basics. Weeks 1 and 2 rebuild algebra, trigonometry, differentiation, integration and partial fractions, because every later topic uses them.</li>
+      <li>For each topic: watch a video, solve the book's solved examples yourself, do the exercise questions, then log your mistakes in the error notebook.</li>
+      <li>Re-solve every question you got wrong after about 3 days, then after 1 week, 2 weeks and 1 month. The page tracks when each topic is due.</li>
+      <li>Mark a topic "Clear" when you get 8 of 10 fresh questions right without notes.</li>
+      <li>If your accuracy stays under 60%, slow down. Re-solving old questions does more for you than starting a new topic, and going slow on maths is fine.</li>
+      <li>Books: BS Grewal (Higher Engineering Mathematics) for drills, Kreyszig for extra explanation. Use any good YouTube channel for concepts.</li>
+    </ul></div>
+    <div class="sheet pad"><h3>AE-L for a CS student</h3><ul>
+      <li>Electronics, electrical and control systems get the most time, spread across weeks 1 to 7 and 14 to 17. Control systems starts only after you've done Laplace transforms in maths (weeks 11 and 12).</li>
+      <li>CS topics (number systems, logic, memory, 8085, TCP/IP) get short slots in weeks 7, 9 and 10, mostly question practice.</li>
+      <li>C programming is parked for now. We'll decide what to do once you share the question paper.</li>
+      <li>The depth to aim for is clear concepts plus the standard numericals. Skip long derivations.</li>
+    </ul></div>
+    <div class="sheet pad"><h3>Travel, breaks and the final phase</h3><ul>
+      <li>On travel days, log the day as "Travelling". Watch theory videos and revise formula cards on your phone; CS topics are easy to do on the move. The buffer weeks absorb any slip.</li>
+      <li>You start on 28 Dec, and 20 Feb to 14 Mar is off. Week 8 (15 to 19 Feb) consolidates everything before that break, and week 9 starts by re-solving it.</li>
+      <li>14 Jun to 31 Jul is for papers and revision only: 3 timed papers a week, an analysis session after each, and re-drills of whatever went wrong.</li>
+      <li>The 2-week exam leave is a bonus, not part of the plan. If you get it, use it for 6 to 8 hour days of mixed papers.</li>
+      <li>We review the plan every two weeks. Tap "Copy summary for review" and share it in the project chat. The log file in your GitHub repository is also what I read at each review.</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());
+const D=s=>new Date(s+"T00:00:00Z");
+const addD=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return iso(d)};
+const nowL=new Date(),TODAY=nowL.getFullYear()+"-"+pad(nowL.getMonth()+1)+"-"+pad(nowL.getDate());
+const fmt=s=>D(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+const START="2026-12-28",CONTENT_END="2027-06-12",PAPERS="2027-06-14";
+const BLOCKS=[["2026-11-30","2026-12-27"],["2027-02-20","2027-03-14"]];
+const isOff=s=>D(s).getUTCDay()===0||BLOCKS.some(b=>s>=b[0]&&s<=b[1]);
+const studyDays=(a,b)=>{let n=0;for(let s=a;s<=b;s=addD(s,1))if(!isOff(s))n++;return n};
+const PER_DAY=6;/* content sessions per normal day; the 7th is re-solving */
+const WEEKS=["2026-12-28","2027-01-04","2027-01-11","2027-01-18","2027-01-25","2027-02-01","2027-02-08","2027-02-15","2027-03-15","2027-03-22","2027-03-29","2027-04-05","2027-04-12","2027-04-19","2027-04-26","2027-05-03","2027-05-10","2027-05-17","2027-05-24","2027-05-31","2027-06-07"];
+const wkEnd=i=>i===7?"2027-02-19":addD(WEEKS[i],5);
+const weekOf=s=>{for(let i=WEEKS.length-1;i>=0;i--)if(s>=WEEKS[i])return s<=addD(WEEKS[i],6)?i+1:0;return 0};
+const NOTE={8:["Re-solve everything from weeks 1 to 7 before the break","Formula test on weeks 1 to 7"],9:["Restart: spend 2 days re-solving weeks 1 to 8 first",""],19:["No new topic: mixed questions from every maths part",""],20:["Travel buffer 1: backlog, or re-drill weak maths","Travel buffer 1: backlog, or formula revision"],21:["Travel buffer 2: first full practice paper","Travel buffer 2: first full practice paper"]};
+/* id, subject, group, name, week, learn sessions, drill sessions, priority, question target */
+const T=[
+["f1","M","F","Algebra basics: indices, logs, quadratics, fractions",1,2,4,"H",40],["f2","M","F","Trigonometry essentials",1,2,3,"H",30],["f3","M","F","Partial fractions",1,1,4,"H",25],
+["f4","M","F","Differentiation rules",2,2,4,"H",40],["f5","M","F","Integration: standard forms, substitution, by parts",2,3,6,"H",45],["f6","M","F","Partial derivatives",2,1,3,"H",20],
+["b1","M","B","Algebra of matrices and determinants",3,2,4,"M",30],["b2","M","B","Singular and non-singular matrices, inverse by adjoint",3,2,4,"H",25],["b3","M","B","Elementary transformations, Gauss-Jordan inverse",3,2,4,"H",20],
+["b4","M","B","Rank of a matrix",4,2,4,"H",25],["b5","M","B","Linear equations: consistency and solution",4,2,5,"H",30],["b6","M","B","Inverse by partitioning",4,1,2,"M",8],
+["p1","M","P","Permutations and combinations",5,2,6,"M",40],["p2","M","P","Probability, conditional probability, Bayes",5,3,6,"H",40],
+["p3","M","P","Random variables, mean and variance",6,2,3,"H",20],["p4","M","P","Binomial distribution",6,1,3,"H",20],["p5","M","P","Poisson distribution",6,1,2,"H",15],["p6","M","P","Hypergeometric distribution",6,1,2,"M",10],["p7","M","P","Normal distribution",6,1,3,"H",20],
+["d1","M","D","Variable separable and reducible (y = vx)",7,2,4,"M",25],["d2","M","D","Exact and reducible to exact",7,2,5,"H",25],["d3","M","D","Linear first order and Bernoulli",8,2,4,"H",25],
+["d4","M","D","Second order, constant coefficients, homogeneous",9,2,4,"H",25],["d5","M","D","Non-homogeneous: particular integral",10,3,6,"H",35],["d6","M","D","Variation of parameters, Cauchy-Euler",10,1,2,"L",10],
+["e1","M","E","Laplace transforms of standard functions, properties",11,3,6,"H",40],["e2","M","E","Shifting theorems and unit step",11,2,4,"H",20],
+["e3","M","E","Inverse Laplace: partial fractions, shifting",12,2,5,"H",35],["e4","M","E","Convolution, solving ODEs with Laplace",12,2,4,"H",20],
+["v1","M","V","Vector algebra, dot, cross and triple products",13,2,5,"H",35],["v2","M","V","Vector differentiation",13,1,3,"M",15],["e5","M","E","Fourier transform basics",13,1,1,"L",5],
+["v3","M","V","Gradient, divergence, curl, directional derivative",14,3,6,"H",35],
+["v4","M","V","Line, surface and volume integrals",15,3,6,"H",30],["v5","M","V","Divergence theorem (with Green and Stokes)",15,2,5,"H",20],
+["c1","M","C","Complex numbers: forms, De Moivre, roots",16,2,5,"M",30],["c2","M","C","Analytic functions, Cauchy-Riemann equations",17,3,6,"H",30],["c3","M","C","Complex integration, Cauchy's theorem and integral formula",18,3,6,"H",30],
+["a1","A","EL","Semiconductor theory: carriers, doping, PN junction",1,4,3,"M"],["a2","A","EL","Diode: characteristics, models, Zener",1,4,4,"H"],
+["a3","A","EL","Power supplies: rectifiers, filters, regulators",2,4,4,"M"],["a4","A","EL","BJT: operation, biasing, configurations",2,5,4,"H"],
+["a5","A","EL","FET and MOSFET basics",3,3,3,"H"],["a6","A","EL","Equivalent circuits: re model, h-parameters",3,4,4,"H"],
+["a7","A","EL","Amplifier analysis and classes A, B, AB, C",4,5,5,"H"],["a8","A","EL","Frequency effects and Miller's theorem",4,4,3,"H"],
+["a9","A","EL","Negative feedback",5,3,3,"H"],["a10","A","EL","Positive feedback and oscillators",5,3,3,"H"],["o1","A","OA","Op-amp basics and ideal properties",5,3,2,"H"],
+["o2","A","OA","Op-amp applications",6,4,5,"H"],["o3","A","OA","Analog computers using op-amps",6,3,3,"M"],
+["a11","A","EL","Thyristors, SCR, UJT, DIAC, TRIAC",7,5,4,"M"],["g1","A","DG","Number systems and codes",7,1,1,"M"],["g2","A","DG","Boolean algebra and K-maps",7,1,3,"H"],
+["g3","A","DG","Gates and flip-flops",9,1,2,"H"],["g4","A","DG","Adders, counters, shift registers",9,2,3,"H"],["g5","A","DG","Introduction to digital computers",9,1,1,"L"],["g6","A","DG","TCP/IP model",9,1,1,"M"],
+["g7","A","DG","Memories and peripherals",10,1,2,"M"],["g8","A","DG","8085 architecture",10,3,3,"H"],["m1","A","CM","AM",10,4,3,"H"],
+["m2","A","CM","FM and PM",11,4,3,"H"],["m3","A","CM","Digital modulation: ASK, FSK, PSK",11,3,2,"H"],["m4","A","CM","Noise and its characteristics",11,3,2,"M"],
+["m5","A","CM","Noise figure, S/N ratio, Friis",12,3,4,"H"],["m6","A","CM","FDM and TDM",12,2,2,"M"],["m7","A","CM","PCM techniques",12,3,3,"H"],
+["m8","A","CM","Matched filters",13,2,1,"M"],["m9","A","CM","Tropo, satellite and optical systems",13,3,2,"M"],["r1","A","RD","Radar range equation",13,3,3,"H"],["r2","A","RD","CW, FM-CW and pulse radars",13,3,2,"H"],
+["s1","A","CS","Open loop vs feedback, transfer functions, block diagrams",14,4,4,"H"],["s2","A","CS","Dynamics and the second-order system",14,4,4,"H"],
+["s3","A","CS","Impulse, step and ramp response, steady-state error",15,4,5,"H"],["s4","A","CS","Frequency response analysis",15,3,3,"M"],
+["s5","A","CS","Routh-Hurwitz",16,3,4,"H"],["s6","A","CS","Bode plot",16,4,5,"H"],
+["s7","A","CS","Nyquist",17,4,5,"H"],["s8","A","CS","Gain and phase margin",17,2,4,"H"],
+["r3","A","RD","Pulse Doppler radar",18,2,1,"M"],["r4","A","RD","MTI",18,3,2,"H"],["r5","A","RD","Tracking: monopulse",18,2,1,"M"],["r6","A","RD","Radar transmitters, receivers, antennas",18,2,1,"M"],["r7","A","RD","Pulse compression",18,2,1,"M"],
+["w1","A","MW","Klystron, magnetron, TWT",19,4,2,"H"],["w2","A","MW","Tunnel, Gunn, step recovery, PIN, varactor",19,3,2,"H"],["w3","A","MW","Microwave ICs, FET and GaAs devices",19,2,1,"L"],["w4","A","MW","Parametric amplifiers",19,2,1,"M"]
+].map(r=>({id:r[0],s:r[1],g:r[2],n:r[3],wk:r[4],L:r[5],Dr:r[6],pr:r[7],q:r[8]||0,tot:r[5]+r[6]}));
+const TI=Object.fromEntries(T.map(t=>[t.id,t]));
+const G={F:["Foundations (start here)",["(a ± b)² = a² ± 2ab + b²; a² − b² = (a − b)(a + b)","ax² + bx + c = 0 → x = (−b ± √(b² − 4ac))/2a","log(ab) = log a + log b; log aⁿ = n log a; aᵐ·aⁿ = aᵐ⁺ⁿ","sin²θ + cos²θ = 1; sin(A ± B), cos(A ± B); sin 2A = 2 sin A cos A","d/dx: xⁿ → nxⁿ⁻¹, eˣ → eˣ, ln x → 1/x, sin x → cos x; product, quotient and chain rules","∫xⁿ dx = xⁿ⁺¹/(n + 1); ∫1/x dx = ln x; by parts ∫u dv = uv − ∫v du","Partial fractions: A/(x − a); (Ax + B)/(x² + bx + c); repeated A/(x − a) + B/(x − a)²","∂f/∂x: differentiate in x, treating every other variable as a constant"],"Any school-level text, then Grewal chapter 1"],
+B:["Part B: Matrices",["A⁻¹ = adj A / |A|, only if |A| ≠ 0; (AB)⁻¹ = B⁻¹A⁻¹","Rank = number of non-zero rows in echelon form","Gauss-Jordan: [A | I] → [I | A⁻¹] by row operations","AX = B: rank A = rank [A|B] = n unique; = r < n infinite; ranks differ → no solution","AX = 0 has a non-trivial solution iff |A| = 0","Partitioning [P Q; R S]: W = (S − RP⁻¹Q)⁻¹, Y = −P⁻¹QW, Z = −WRP⁻¹, X = P⁻¹ + P⁻¹QWRP⁻¹"],"Grewal; Kreyszig"],
+P:["Part F: Probability and statistics",["ⁿPᵣ = n!/(n − r)!, ⁿCᵣ = n!/(r!(n − r)!)","P(A ∪ B) = P(A) + P(B) − P(A ∩ B); P(A|B) = P(A ∩ B)/P(B)","Bayes: P(Aᵢ|B) = P(Aᵢ)P(B|Aᵢ) / Σ P(Aⱼ)P(B|Aⱼ)","Var X = E[X²] − (E[X])²","Binomial ⁿCₓ pˣ qⁿ⁻ˣ: mean np, variance npq","Poisson e^{−λ}λˣ/x!: mean = variance = λ","Hypergeometric C(K,x)C(N−K,n−x)/C(N,n): mean nK/N","Normal: z = (x − μ)/σ; 68.3, 95.4, 99.7 % within 1, 2, 3σ"],"Grewal; Kreyszig"],
+D:["Part D: Differential equations",["Homogeneous first order: put y = vx","Exact if ∂M/∂y = ∂N/∂x; IF = e^{∫f dx} when (M_y − N_x)/N = f(x)","dy/dx + Py = Q: IF = e^{∫P dx}, y·IF = ∫Q·IF dx","Auxiliary roots: distinct c₁e^{m₁x} + c₂e^{m₂x}; repeated (c₁ + c₂x)e^{mx}; α ± iβ → e^{αx}(c₁cos βx + c₂sin βx)","PI: e^{ax}/f(D) = e^{ax}/f(a); for sin ax, cos ax put D² = −a²"],"Grewal; Kreyszig"],
+E:["Part E: Laplace and Fourier transforms",["L{1} = 1/s, L{tⁿ} = n!/sⁿ⁺¹, L{e^{at}} = 1/(s − a)","L{sin at} = a/(s² + a²), L{cos at} = s/(s² + a²)","L{e^{at}f(t)} = F(s − a); L{u(t − a)f(t − a)} = e^{−as}F(s)","L{f′} = sF − f(0); L{f″} = s²F − sf(0) − f′(0)","L{t f(t)} = −F′(s); L{∫₀ᵗ f} = F/s","Convolution: L⁻¹{F·G} = ∫₀ᵗ f(u)g(t − u) du","Fourier: F(ω) = ∫ f(t)e^{−iωt} dt"],"Grewal; Kreyszig"],
+V:["Part A: Vector analysis",["a·b = |a||b|cos θ; |a × b| = |a||b|sin θ","[a b c] = a·(b × c) = volume; zero means coplanar","∇φ is normal to the surface φ = c; directional derivative ∇φ·n̂","∇·F = ∂F₁/∂x + ∂F₂/∂y + ∂F₃/∂z; ∇·F = 0 solenoidal; ∇ × F = 0 irrotational","∇ × (∇φ) = 0; ∇·(∇ × F) = 0","Work = ∫ F·dr","Gauss: ∬ F·n̂ dS = ∭ ∇·F dV"],"Grewal; Kreyszig"],
+C:["Part C: Complex variables",["z = x + iy = re^{iθ}; (cos θ + i sin θ)ⁿ = cos nθ + i sin nθ","Cauchy-Riemann: uₓ = v_y, u_y = −vₓ","f′(z) = uₓ + i vₓ; u and v are harmonic","Cauchy: ∮ f dz = 0 if f is analytic on and inside C","∮ f(z)/(z − a) dz = 2πi f(a); ∮ f/(z − a)ⁿ⁺¹ dz = 2πi f⁽ⁿ⁾(a)/n!"],"Grewal; Kreyszig"],
+EL:["Electronics",["np = nᵢ²; diode I = I_S(e^{V/ηV_T} − 1), V_T ≈ 26 mV","r′e ≈ 25 mV / I_E; β = α/(1 − α); CE gain ≈ −r_c/r′e","JFET I_D = I_DSS(1 − V_GS/V_P)²; g_m0 = 2I_DSS/|V_P|","Max efficiency: class A 25% (50% transformer), class B 78.5%","Miller: C_in = C(1 + A) for inverting gain −A","Feedback: A_f = A/(1 + Aβ); bandwidth × (1 + Aβ)","Oscillator: |Aβ| = 1, phase 0°; RC phase shift f = 1/(2πRC√6), A ≥ 29; Wien f = 1/(2πRC)","Half-wave V_dc = V_m/π, ripple 1.21; full-wave 2V_m/π, ripple 0.48","SCR: latching current > holding current; UJT f ≈ 1/(RC ln(1/(1 − η)))"],"Malvino; Millman and Halkias; Ramamoorthy (thyristors)"],
+OA:["Operational amplifiers",["Ideal: infinite gain and input resistance; virtual short","Inverting −R_f/R₁; non-inverting 1 + R_f/R₁","Integrator V_o = −(1/RC)∫vᵢ dt; differentiator −RC dvᵢ/dt","CMRR = A_d/A_cm; slew rate needed = 2πfV_p","Analog computer: chain integrators to solve an ODE; magnitude and time scaling"],"Millman and Halkias; Doebelin"],
+DG:["Digital computers",["2's complement = invert + 1","De Morgan; NAND and NOR are universal","K-map groups of 1, 2, 4, 8; use don't-cares","JK: Q⁺ = JQ′ + K′Q; T: Q⁺ = T ⊕ Q","Half adder S = A ⊕ B, C = AB","8085: 8-bit data, 16-bit address (64 KB); flags S Z AC P CY","TCP/IP: application, transport, internet, network access","C programming: parked until we see the paper"],"Bartee; Tanenbaum (TCP/IP)"],
+CM:["Communication engineering",["AM: P_t = P_c(1 + m²/2); BW = 2f_m","FM: β = Δf/f_m; Carson BW = 2(Δf + f_m)","Noise P_n = kTB","F = SNR_in/SNR_out; Friis F = F₁ + (F₂ − 1)/G₁; T_e = (F − 1)T₀","f_s ≥ 2f_m; PCM bit rate = n·f_s; SQNR ≈ 6.02n + 1.76 dB","Matched filter h(t) = s(T − t), peak SNR = 2E/N₀","GEO ≈ 35,786 km; fibre NA = √(n₁² − n₂²)"],"Kennedy"],
+CS:["Control systems",["T = G/(1 + GH); Mason's gain formula","ωₙ²/(s² + 2ζωₙs + ωₙ²); ω_d = ωₙ√(1 − ζ²)","t_p = π/ω_d; M_p = e^{−ζπ/√(1 − ζ²)}; t_s ≈ 4/(ζωₙ)","e_ss: step 1/(1 + K_p), ramp 1/K_v, parabola 1/K_a","Routh: sign changes in the first column = right-half-plane roots","Nyquist: Z = N + P","GM = −20 log|GH| at phase crossover; PM = 180° + ∠GH at gain crossover"],"Nagrath and Gopal; Doebelin"],
+RD:["Radar",["R_max = [P_t G A_e σ / ((4π)² S_min)]^{1/4}; G = 4πA_e/λ²","R = cT/2; unambiguous range c/(2f_p); resolution cτ/2","Doppler f_d = 2v_r/λ; blind speeds nλf_p/2","Pulse compression ratio = τB","Monopulse: sum and difference channels"],"Skolnik"],
+MW:["Microwave devices",["Klystron: velocity modulation then bunching; reflex modes n + 3/4","Magnetron: crossed fields, π-mode","TWT: helix slow-wave structure, wide bandwidth","Tunnel diode: negative resistance; Gunn: transferred electrons in GaAs","PIN: switch or attenuator; varactor C ∝ V^{−n}","Parametric amp: Manley-Rowe relations"],"KC Gupta"]};
+const GORD={M:["F","B","P","D","E","V","C"],A:["EL","OA","DG","CM","CS","RD","MW"]};
+const STAT=["Not started","Learning","Drilling","Clear"];
+let logs=[],stat={},db=null,mode="local";
+try{logs=JSON.parse(localStorage.getItem("mtq-logs")||"[]");stat=JSON.parse(localStorage.getItem("mtq-stat")||"{}")}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem("mtq-logs",JSON.stringify(logs));localStorage.setItem("mtq-stat",JSON.stringify(stat))}catch(e){}};
+
+{const tot=(a,b)=>(D(b)-D(a))/864e5+1,S="2026-11-30",E="2027-08-07",all=tot(S,E);
+const seg=[["ph-off","Leave",S,"2026-12-27"],["ph-l","Learn: wk 1–8",START,"2027-02-19"],["ph-off","Off","2027-02-20","2027-03-14"],["ph-l","Learn: wk 9–19","2027-03-15","2027-05-29"],["ph-b","Buffer","2027-05-30","2027-06-13"],["ph-p","Papers and revision","2027-06-14","2027-07-31"],["ph-p","Exam","2027-08-01",E]];
+$("phases").innerHTML=seg.map(s=>`<div class="${s[0]}" style="flex:${tot(s[2],s[3])/all}" title="${fmt(s[2])} – ${fmt(s[3])}">${s[1]}</div>`).join("");}
+$("lTopic").innerHTML=["M","A"].map(s=>`<optgroup label="${s==="M"?"Maths":"AE-L"}">`+GORD[s].map(g=>T.filter(t=>t.g===g).map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join("")).join("")+`</optgroup>`).join("")+`<optgroup label="Other"><option value="mixM">Mixed maths practice</option><option value="mixA">Mixed AE-L practice</option><option value="paper">Full practice paper</option></optgroup>`;
+$("lDate").value=TODAY;
+$("topics").innerHTML=["M","A"].map(s=>`<div class="subj" id="${s==="M"?"maths":"ael"}">${s==="M"?"Maths topics":"AE-L topics"}</div>`+GORD[s].map(g=>{const ts=T.filter(t=>t.g===g);return `<section class="grp sheet"><div class="hd"><h3>${esc(G[g][0])}</h3><span class="sm" id="gc-${g}"></span><div class="meter"><i id="gb-${g}"></i></div></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Topic</th><th>Wk</th><th>Priority</th><th class="n">Sessions</th>${s==="M"?'<th class="n">Right / tried</th>':""}<th>Status</th></tr></thead><tbody>${ts.map(t=>`<tr><td>${esc(t.n)}</td><td class="n">${t.wk}</td><td><span class="tag ${t.pr}">${{H:"High",M:"Medium",L:"Low"}[t.pr]}</span></td><td class="n" id="ts-${t.id}"></td>${s==="M"?`<td class="n" id="tq-${t.id}"></td>`:""}<td><select data-t="${t.id}" aria-label="Status of ${esc(t.n)}">${STAT.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>
+<div class="fm"><h3>Key formulas</h3><ul>${G[g][1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="sm mut"><b>Read:</b> ${esc(G[g][2])}</p></div></section>`}).join("")).join("");
+
+function calc(){
+  const by={};T.forEach(t=>by[t.id]={ses:0,q:0,c:0,days:new Set(),last:"",clr:0});
+  let q14=0,c14=0,mS14=0,aS14=0;const d14=addD(TODAY,-13),dayS={};
+  logs.forEach(l=>{const s=+l.ses||0,b=by[l.t];
+    dayS[l.date]=(dayS[l.date]||0)+s;
+    const isM=b?TI[l.t].s==="M":l.t==="mixM";
+    if(l.date>=d14){if(isM){mS14+=s;q14+=+l.q||0;c14+=+l.c||0}else aS14+=s}
+    if(b){b.ses+=s;b.q+=+l.q||0;b.c+=+l.c||0;b.days.add(l.date);if(l.date>=b.last){b.last=l.date;b.clr=+l.clr||0}}});
+  return {by,q14,c14,mS14,aS14,dayS};
+}
+const remOf=(t,b)=>(+stat[t.id]===3)?0:Math.max(0,t.tot-b.ses);
+function render(){
+  const k=calc(),by=k.by,tot=T.reduce((a,t)=>a+t.tot,0),rem=T.reduce((a,t)=>a+remOf(t,by[t.id]),0),done=tot-rem;
+  $("fDone").textContent=Math.round(100*done/tot)+"%";
+  const cut=TODAY>CONTENT_END?CONTENT_END:TODAY;let planned=0;
+  T.forEach(t=>{const ws=WEEKS[t.wk-1],we=wkEnd(t.wk-1);if(cut>=we)planned+=t.tot;else if(cut>=ws)planned+=t.tot*studyDays(ws,cut)/studyDays(ws,we)});
+  const diff=Math.round(done-planned);
+  const before=TODAY<START,leftDays=studyDays(TODAY>START?TODAY:START,CONTENT_END);
+  $("fPace").textContent=before&&!logs.length?"–":(diff>=0?"+":"")+diff;
+  $("fAcc").textContent=k.q14?Math.round(100*k.c14/k.q14)+"%":"–";
+  $("fDays").textContent=TODAY>CONTENT_END?studyDays(TODAY,"2027-07-31"):leftDays;
+  $("fDaysL").textContent=TODAY>CONTENT_END?"study days left to 31 Jul":"study days left to 12 Jun";
+  const w0=addD(TODAY,-20),wS=w0>START?w0:START;
+  const recent=Object.entries(k.dayS).filter(([d])=>d>=wS&&d<=TODAY&&!isOff(d)).map(e=>e[1]);
+  const pace=recent.length>=3?recent.reduce((a,b)=>a+b,0)/Math.max(recent.length,studyDays(wS,TODAY)):PER_DAY;
+  let need=rem,s=TODAY<START?START:TODAY,guard=0;while(need>0&&guard<900){if(!isOff(s))need-=Math.max(pace,0.5);if(need>0)s=addD(s,1);guard++}
+  const late=s>CONTENT_END;
+  $("projT").textContent=before?"Starts Monday 28 December":late?`At this pace, topics finish ${fmt(s)}, after 12 Jun`:`At this pace, topics finish ${fmt(s)}`;
+  $("projS").textContent=`${Math.round(rem)} of ${tot} topic sessions left. ${leftDays} study days to 12 Jun (Sundays and your leave excluded), so the plan needs about ${(rem/Math.max(leftDays,1)).toFixed(1)} sessions a day. Pace used: ${pace.toFixed(1)} sessions a day${recent.length>=3?", from your last 3 weeks":" (the planned rate, until you have 3 days logged)"}.`;
+  const R=[];
+  const wk=weekOf(TODAY),nx=WEEKS.findIndex(w=>w>TODAY),cw=wk||(nx>=0?nx+1:0);
+  const due=T.filter(t=>t.s==="M"&&by[t.id].days.size).map(t=>{const b=by[t.id],n=b.days.size,gap=[3,7,14,30][Math.min(n-1,3)];return {t,dueOn:addD(b.last,gap)}}).filter(x=>x.dueOn<=TODAY).sort((a,b)=>a.dueOn<b.dueOn?-1:1);
+  if(before)R.push(["g","There's nothing to do until 27 Dec. For an optional head start, watch one video a day on algebra and trigonometry basics (week 1)."]);
+  if(cw&&cw<=21&&!before&&TODAY<PAPERS){const wt=T.filter(t=>t.wk===cw&&remOf(t,by[t.id])>0);const m=wt.find(t=>t.s==="M"),a=wt.find(t=>t.s==="A");
+    R.push(["",`${wk?"This week":"Next up"} (week ${cw}): maths, ${m?m.n:(NOTE[cw]?.[0]||"re-solve earlier topics")}. AE-L, ${a?a.n:(NOTE[cw]?.[1]||"catch up on backlog")}.`])}
+  if(TODAY>=PAPERS)R.push(["","Papers phase: 3 timed papers a week. Log each one as \"Full practice paper\", with marks entered as right / tried."]);
+  if(due.length)R.push(["w",`Due for re-solving: ${due.slice(0,3).map(x=>x.t.n).join("; ")}. Start with the questions you got wrong last time.`]);
+  if(k.q14>=10&&k.c14/k.q14<0.6)R.push(["w",`Maths accuracy is ${Math.round(100*k.c14/k.q14)}% over the last 2 weeks. Before starting a new maths topic, spend 2 days re-solving wrong questions and re-watching the concept.`]);
+  if(k.mS14+k.aS14>=12&&k.mS14/(k.mS14+k.aS14)<0.4)R.push(["w","Maths got under 40% of your sessions in the last 2 weeks. Move one AE-L session a day to maths."]);
+  if(!before&&diff<-PER_DAY){const days=Math.ceil(-diff/PER_DAY);R.push(["w",`You are ${-diff} sessions behind plan, about ${days} study day${days>1?"s":""}. ${days<=12?"The travel buffer in weeks 20 and 21 covers this, so keep going.":"That's more than the buffer covers. Consider dropping the low-priority topics."}`])}
+  else if(!before&&logs.length&&diff>=0)R.push(["g","You're on or ahead of plan. Spend any extra time re-solving rather than starting new topics."]);
+  if(late&&!before){const lows=T.filter(t=>t.pr==="L"&&remOf(t,by[t.id])>0);if(lows.length)R.push(["w",`To catch up, cut these low-priority topics first: ${lows.map(t=>t.n).join("; ")}.`])}
+  const shaky=T.filter(t=>by[t.id].days.size&&by[t.id].clr&&by[t.id].clr<=2&&+stat[t.id]!==3).slice(0,3);
+  if(shaky.length)R.push(["w",`Your last clarity rating was low on: ${shaky.map(t=>t.n).join("; ")}. Try a different video or book for these.`]);
+  const rv=["2027-01-09","2027-01-23","2027-02-06","2027-02-19","2027-03-27","2027-04-10","2027-04-24","2027-05-08","2027-05-22","2027-06-05","2027-06-19","2027-07-03","2027-07-17"].find(d=>d>=TODAY);
+  if(rv)R.push(["",`Next plan review: ${fmt(rv)}. Before it, tap "Copy summary for review" and share it in the project chat.`]);
+  $("recs").innerHTML=R.map(r=>`<li class="${r[0]}">${esc(r[1])}</li>`).join("");
+  $("wkT").innerHTML=WEEKS.map((w,i)=>{const n=i+1,ts=T.filter(t=>t.wk===n),pl=ts.reduce((a,t)=>a+t.tot,0),dn=ts.reduce((a,t)=>a+t.tot-remOf(t,by[t.id]),0),nm=sj=>{const x=ts.filter(t=>t.s===sj).map(t=>esc(t.n));const note=NOTE[n]?.[sj==="M"?0:1];return (note?`<b>${esc(note)}</b>${x.length?"; ":""}`:"")+x.join("; ")};
+    return `<tr class="${n===wk?"now":""}"><td class="wk"><b>Week ${n}</b><small>${fmt(w)} – ${fmt(wkEnd(i))}</small></td><td>${nm("M")}</td><td>${nm("A")}</td><td class="n">${pl?Math.round(100*dn/pl)+"%":"–"}</td></tr>`+(n===8?`<tr class="off"><td class="wk"><b>Off</b><small>20 Feb – 14 Mar</small></td><td colspan="3">Unavailable. Nothing planned.</td></tr>`:"")}).join("")+`<tr class="${TODAY>=PAPERS&&TODAY<="2027-07-31"?"now":""}"><td class="wk"><b>Weeks 22–28</b><small>14 Jun – 31 Jul</small></td><td colspan="3">Papers and revision only: 3 timed papers a week, an analysis session after each, and re-drills of weak topics. If you get exam leave, add 6 to 8 hour days of mixed papers.</td></tr>`;
+  T.forEach(t=>{const b=by[t.id];$("ts-"+t.id).textContent=`${b.ses} / ${t.tot}`;if(t.s==="M")$("tq-"+t.id).textContent=b.q?`${b.c} / ${b.q} (aim ${t.q})`:`aim ${t.q}`;const sel=document.querySelector(`select[data-t="${t.id}"]`);if(sel)sel.value=String(+stat[t.id]||0)});
+  Object.keys(G).forEach(g=>{const ts=T.filter(t=>t.g===g),pl=ts.reduce((a,t)=>a+t.tot,0),dn=ts.reduce((a,t)=>a+t.tot-remOf(t,by[t.id]),0),cl=ts.filter(t=>+stat[t.id]===3).length;$("gc-"+g).textContent=`${cl} of ${ts.length} clear`;$("gb-"+g).style.width=Math.round(100*dn/pl)+"%"});
+  const hs=[...logs].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.at||0)-(a.at||0));
+  const tn=id=>TI[id]?TI[id].n:{mixM:"Mixed maths practice",mixA:"Mixed AE-L practice",paper:"Full practice paper"}[id]||id;
+  const KN={learn:"Learning",drill:"Solving",redrill:"Re-solving",paper:"Paper"};
+  $("hist").innerHTML=hs.length?hs.map(l=>`<tr><td class="d">${esc(fmt(l.date))}${l.type&&l.type!=="study"?` <span class="tag L">${esc({travel:"travel",leave:"leave",off:"missed"}[l.type]||"")}</span>`:""}</td><td>${esc(tn(l.t))}</td><td>${esc(KN[l.kind]||"")}</td><td class="n">${esc(l.ses)}</td><td class="n">${+l.q?esc(l.c)+" / "+esc(l.q):""}</td><td class="n">${esc(l.clr)}</td><td>${esc(l.note)}</td><td><button class="x" type="button" data-del="${esc(l.id)}">Delete</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">No entries yet. Your first study day is Monday 28 December.</td></tr>`;
+}
+/* ---------- GitHub storage: one JSON file in a repo, read and written through the GitHub REST API ---------- */
+let GH=null;try{GH=JSON.parse(localStorage.getItem("mtq-gh")||"null")}catch(e){}
+const ghOn=()=>!!(GH&&GH.owner&&GH.repo&&GH.token);
+const b64enc=str=>{const by=new TextEncoder().encode(str);let s="";for(let i=0;i<by.length;i+=8192)s+=String.fromCharCode.apply(null,by.subarray(i,i+8192));return btoa(s)};
+const b64dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const ghUrl=c=>`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${c.path.split("/").map(encodeURIComponent).join("/")}`;
+const ghHdr=c=>({"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Authorization":"Bearer "+c.token});
+const ghErr=(st,where)=>{const e=new Error(where+" "+st);e.net=st===0;e.friendly=st===401?"GitHub rejected the token. It may have expired. Make a new one and paste it in GitHub storage settings.":st===403?"The token isn't allowed to do this. It needs Contents: read and write on the data repository.":st===404?"GitHub can't find that repository. Check the username and repository name, and that the token includes this repository.":st===0?"Can't reach GitHub. Check your connection and try again.":"GitHub returned an error ("+st+"). Try again in a moment.";return e};
+const shape=d=>{d=d&&typeof d==="object"?d:{};d.logs=Array.isArray(d.logs)?d.logs.filter(l=>l&&typeof l==="object"&&typeof l.id==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(String(l.date))):[];d.stat=d.stat&&typeof d.stat==="object"&&!Array.isArray(d.stat)?d.stat:{};return d};
+/* One log entry per line, so the file is easy to read and each commit shows exactly what changed */
+const toFile=d=>`{"version":2,"updated":${JSON.stringify(new Date().toISOString())},\n"stat":${JSON.stringify(d.stat)},\n"logs":[\n${d.logs.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.at||0)-(b.at||0)).map(l=>JSON.stringify(l)).join(",\n")}\n]}\n`;
+async function ghGet(c){let r;try{r=await fetch(ghUrl(c)+"?ref="+encodeURIComponent(c.branch),{headers:ghHdr(c),cache:"no-store"})}catch(e){throw ghErr(0,"read")}
+  if(r.status===404){/* file not created yet: check the repo itself exists */let rr;try{rr=await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}`,{headers:ghHdr(c),cache:"no-store"})}catch(e){throw ghErr(0,"read")}if(!rr.ok)throw ghErr(rr.status,"read");return {data:shape({}),sha:null}}
+  if(!r.ok)throw ghErr(r.status,"read");const j=await r.json();let d;try{d=JSON.parse(b64dec(j.content||""))}catch(e){const x=new Error("bad json");x.friendly="The log file in GitHub isn't valid JSON. If you edited it by hand, fix it or undo that commit.";throw x}return {data:shape(d),sha:j.sha}}
+const applyData=d=>{logs=d.logs;stat={...d.stat};saveLocal();render()};
+let q=Promise.resolve();
+/* Every write: fetch the latest file, apply one change, save it back with the sha we read. If another device saved in between, GitHub refuses (409) and we retry. */
+function ghWrite(op,msg){const run=async()=>{const c=GH;for(let i=0;i<3;i++){const cur=await ghGet(c);op(cur.data);const body={message:msg,content:b64enc(toFile(cur.data)),branch:c.branch};if(cur.sha)body.sha=cur.sha;
+    let r;try{r=await fetch(ghUrl(c),{method:"PUT",headers:{...ghHdr(c),"Content-Type":"application/json"},body:JSON.stringify(body)})}catch(e){throw ghErr(0,"write")}
+    if(r.ok){applyData(cur.data);return}if(r.status===409||r.status===422)continue;throw ghErr(r.status,"write")}
+    const e=new Error("conflict");e.friendly="Another device kept saving at the same time. Reload from GitHub and try again.";throw e};
+  const p=q.then(run,run);q=p.catch(()=>{});return p}
+const tn0=id=>TI[id]?TI[id].n:id;
+const pend=()=>{try{return JSON.parse(localStorage.getItem("mtq-pending")||"[]")}catch(e){return []}};
+const setPend=a=>{try{localStorage.setItem("mtq-pending",JSON.stringify(a))}catch(e){}};
+async function putLog(l){if(ghOn()){try{return await ghWrite(d=>{d.logs=d.logs.filter(x=>x.id!==l.id).concat(l)},`Log ${l.date}: ${tn0(l.t)}, ${l.ses} sessions`)}
+  catch(e){if(!e.net)throw e;logs=logs.filter(x=>x.id!==l.id).concat(l);setPend(pend().concat(l.id));saveLocal();render();const x=new Error("offline");x.friendly="Offline: saved in this browser. It uploads the next time the page connects to GitHub.";throw x}}logs=logs.filter(x=>x.id!==l.id).concat(l);saveLocal();render()}
+async function delLog(id){if(ghOn())return ghWrite(d=>{d.logs=d.logs.filter(x=>x.id!==id)},`Delete log entry ${id}`);logs=logs.filter(x=>x.id!==id);saveLocal();render()}
+function putStat(id,v){saveLocal();if(ghOn())ghWrite(d=>{d.stat[id]=v},`Status: ${tn0(id)} → ${STAT[v]||v}`).catch(e=>{$("store").textContent=e.friendly||"Couldn't save the status change."})}
+$("lf").addEventListener("submit",async e=>{e.preventDefault();
+  const ses=Math.max(0,+$("lSes").value||0),q=Math.max(0,Math.round(+$("lQ").value||0)),c=Math.min(q,Math.max(0,Math.round(+$("lC").value||0)));
+  const date=$("lDate").value||TODAY;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){$("saveMsg").textContent="Pick a date.";return}
+  const l={id:date+"_"+Math.random().toString(36).slice(2,8),date,type:$("lType").value,t:$("lTopic").value,kind:$("lKind").value,ses,q,c,clr:+$("lClr").value,note:$("lNote").value.slice(0,600),at:Date.now()};
+  $("saveMsg").textContent="Saving…";
+  try{await putLog(l);$("saveMsg").textContent="Saved.";$("lNote").value="";$("lQ").value=0;$("lC").value=0;
+    const t=TI[l.t];if(t&&!(+stat[t.id])){stat[t.id]=1;putStat(t.id,1);render()}}
+  catch(err){$("saveMsg").textContent=err&&err.friendly?err.friendly:"Couldn't save. Try again in a moment."}});
+$("hist").addEventListener("click",e=>{const b=e.target.closest("button[data-del]");if(!b)return;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Tap again to delete";return}delLog(b.dataset.del).catch(err=>{b.textContent="Couldn't delete";$("store").textContent=err.friendly||""})});
+$("topics").addEventListener("change",e=>{const s=e.target.closest("select[data-t]");if(!s)return;stat[s.dataset.t]=+s.value;putStat(s.dataset.t,+s.value);render()});
+$("copySum").addEventListener("click",()=>{const k=calc(),lines=[`MTech plan summary, ${fmt(TODAY)}`,$("projT").textContent,$("projS").textContent,`Vs plan: ${$("fPace").textContent} sessions. Maths accuracy (14 days): ${$("fAcc").textContent}.`,"Topics:"];
+  T.forEach(t=>{const b=k.by[t.id];if(b.ses||+stat[t.id])lines.push(`- ${t.n}: ${STAT[+stat[t.id]||0]}, ${b.ses}/${t.tot} sessions${b.q?`, ${b.c}/${b.q} right`:""}, clarity ${b.clr||"–"}`)});
+  lines.push("Notes, last 14 days:");logs.filter(l=>l.date>=addD(TODAY,-13)&&l.note).forEach(l=>lines.push(`- ${l.date}: ${l.note}`));
+  navigator.clipboard.writeText(lines.join("\n")).then(()=>{$("copyMsg").textContent="Copied. Paste it in the project chat."},()=>{$("copyMsg").textContent="The browser blocked copying."})});
+render();
+const fill=()=>{const c=GH||{};$("gOwner").value=c.owner||"";$("gRepo").value=c.repo||"";$("gBranch").value=c.branch||"main";$("gPath").value=c.path||"data/log.json";$("gToken").value="";$("gToken").placeholder=c.token?"Token saved on this device. Paste a new one to replace it":"Paste once per device"};
+const where=()=>ghOn()?`Log saved in GitHub: ${GH.owner}/${GH.repo}, ${GH.path}. It syncs across your devices.`:"Log saved in this browser only. Open GitHub storage settings below to sync it.";
+async function sync(push){if(!ghOn()){$("store").textContent=where();if(!GH||!GH.token)$("ghset").open=true;return}
+  $("store").textContent="Loading your log from GitHub…";
+  try{const local=logs.slice(),cur=await ghGet(GH);const ids=new Set(cur.data.logs.map(l=>l.id)),pp=new Set(pend()),extra=push?local.filter(l=>!ids.has(l.id)&&(push==="all"||pp.has(l.id))):[];
+    if(extra.length){await ghWrite(d=>{const have=new Set(d.logs.map(l=>l.id));extra.forEach(l=>{if(!have.has(l.id))d.logs.push(l)})},`Upload ${extra.length} entries saved in the browser`)}else applyData(cur.data);setPend([]);
+    $("store").textContent=where()}
+  catch(e){$("store").textContent=(e.friendly||"Couldn't load from GitHub.")+" Showing the copy saved in this browser."}}
+$("gSave").addEventListener("click",async()=>{const v=id=>$(id).value.trim();const tok=v("gToken")||(GH&&GH.token)||"";
+  const c={owner:v("gOwner"),repo:v("gRepo"),branch:v("gBranch")||"main",path:(v("gPath")||"data/log.json").replace(/^\/+/,""),token:tok};
+  if(!/^[A-Za-z0-9-]+$/.test(c.owner)||!/^[A-Za-z0-9._-]+$/.test(c.repo)){$("gMsg").textContent="Enter your GitHub username and the repository name.";return}
+  if(!tok){$("gMsg").textContent="Paste your token.";return}
+  $("gMsg").textContent="Checking…";
+  try{await ghGet(c);GH=c;try{localStorage.setItem("mtq-gh",JSON.stringify(GH))}catch(e){}fill();$("gMsg").textContent="Connected.";await sync("all")}
+  catch(e){$("gMsg").textContent=e.friendly||"Couldn't connect."}});
+$("gSync").addEventListener("click",()=>sync(false));
+$("gForget").addEventListener("click",()=>{if(GH){GH={...GH,token:""};try{localStorage.setItem("mtq-gh",JSON.stringify(GH))}catch(e){}}fill();$("gMsg").textContent="Token removed from this device. Entries now save in this browser only.";$("store").textContent=where()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ghOn())sync(true)});
+fill();sync(true);
+window.addEventListener("online",()=>{if(ghOn())sync(true)});
+
+}
+</script>
+</body>
+</html>
